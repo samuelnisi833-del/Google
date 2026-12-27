@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ffffff" id="meta-theme-color">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Google">
+<title id="page-title">Google</title>
+<link id="dynamic-favicon" rel="icon" type="image/png">
+<link id="dynamic-apple-icon" rel="apple-touch-icon">
+<link id="dynamic-manifest" rel="manifest">
+<style>
+  :root {
+    --bg-color: #ffffff;
+    --text-color: #202124;
+    --subtext-color: #5f6368;
+    --border-color: #dfe1e5;
+    --input-bg: #ffffff;
+    --footer-bg: #f2f2f2;
+    --footer-border: #dadce0;
+    --drawer-bg: #ffffff;
+    --hover-bg: #f1f3f4;
+    --modal-bg: #ffffff;
+    --blue-accent: #4285f4;
+    --blue-btn: #1a73e8;
+    --blue-btn-hover: #1557b0;
+  }
+
+  body.dark-theme {
+    --bg-color: #202124;
+    --text-color: #e8eaed;
+    --subtext-color: #9aa0a6;
+    --border-color: #5f6368;
+    --input-bg: #303134;
+    --footer-bg: #171717;
+    --footer-border: #3c4043;
+    --drawer-bg: #292a2d;
+    --hover-bg: #3c4043;
+    --modal-bg: #292a2d;
+    --blue-accent: #8ab4f8;
+    --blue-btn: #8ab4f8;
+    --blue-btn-hover: #aecbfa;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  /* Top Bar */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    height: 52px;
+    width: 100%;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--subtext-color);
+  }
+
+  .menu-btn:hover {
+    background-color: var(--hover-bg);
+  }
+
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 48px;
+  }
+
+  .tab {
+    background: none;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--subtext-color);
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0 2px;
+  }
+
+  .tab.active {
+    color: #4285f4;
+  }
+
+  body.dark-theme .tab.active {
+    color: #8ab4f8;
+  }
+
+  .tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #4285f4;
+  }
+
+  body.dark-theme .tab.active::after {
+    background-color: #8ab4f8;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+  }
+
+  .signin-btn {
+    background-color: #4285f4;
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+  }
+
+  .signin-btn:hover {
+    background-color: #357ae8;
+  }
+
+  .avatar-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #1a73e8;
+    color: #ffffff;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Main Center Area */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px 60px 18px;
+    width: 100%;
+  }
+
+  .logo-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 24px;
+    user-select: none;
+  }
+
+  .google-svg {
+    width: 248px;
+    height: auto;
+    display: block;
+  }
+
+  .logo-sublabel {
+    position: absolute;
+    right: 4px;
+    bottom: 2px;
+    color: #4285f4;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+  }
+
+  body.dark-theme .logo-sublabel {
+    color: #8ab4f8;
+  }
+
+  /* Search Form */
+  .search-form {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    align-items: stretch;
+    height: 42px;
+  }
+
+  .search-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-right: none;
+    border-radius: 2px 0 0 2px;
+    padding: 0 10px;
+  }
+
+  .search-input-wrap:focus-within {
+    border-color: #4285f4;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 16px;
+  }
+
+  .clear-btn {
+    background: none;
+    border: none;
+    color: var(--subtext-color);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+    display: none;
+  }
+
+  .search-submit {
+    width: 48px;
+    background-color: #4285f4;
+    border: 1px solid #4285f4;
+    border-radius: 0 2px 2px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-submit:hover {
+    background-color: #357ae8;
+  }
+
+  /* Footer */
+  footer {
+    background-color: var(--footer-bg);
+    border-top: 1px solid var(--footer-border);
+    padding: 12px 18px;
+    font-size: 13px;
+    color: var(--subtext-color);
+    width: 100%;
+  }
+
+  .footer-country {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--footer-border);
+    font-size: 14px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .footer-links a, .footer-links button {
+    color: var(--subtext-color);
+    text-decoration: none;
+    background: none;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .footer-links a:hover, .footer-links button:hover {
+    text-decoration: underline;
+  }
+
+  /* Overlay & Side Drawer (Settings) */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    z-index: 90;
+  }
+
+  .overlay.open {
+    display: block;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 82vw;
+    background-color: var(--drawer-bg);
+    color: var(--text-color);
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.25);
+    overflow-y: auto;
+  }
+
+  .drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--footer-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .drawer-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--subtext-color);
+    cursor: pointer;
+  }
+
+  .drawer-section {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--footer-border);
+  }
+
+  .drawer-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--subtext-color);
+    padding: 4px 20px 8px 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .drawer-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    font-size: 14px;
+    color: var(--text-color);
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .drawer-item:hover {
+    background-color: var(--hover-bg);
+  }
+
+  .drawer-select {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+
+  /* Toggle switch */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 20px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #ccc;
+    border-radius: 20px;
+    transition: .2s;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .2s;
+  }
+
+  input:checked + .slider {
+    background-color: #4285f4;
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(18px);
+  }
+
+  /* Modal (Sign In & Account Recovery) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 110;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background-color: var(--modal-bg);
+    color: var(--text-color);
+    border: 1px solid var(--footer-border);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 380px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+
+  .modal-logo {
+    width: 84px;
+    margin: 0 auto 12px auto;
+  }
+
+  .modal-title {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .modal-subtitle {
+    font-size: 14px;
+    color: var(--subtext-color);
+    margin-bottom: 20px;
+  }
+
+  .modal-input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+  }
+
+  .modal-input:focus {
+    border-color: #1a73e8;
+  }
+
+  .link-btn {
+    background: none;
+    border: none;
+    color: #1a73e8;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: block;
+    text-align: left;
+    margin: 4px 0 18px 0;
+  }
+
+  body.dark-theme .link-btn {
+    color: #8ab4f8;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    background-color: #1a73e8;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary {
+    background: none;
+    color: #1a73e8;
+    border: none;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  body.dark-theme .btn-secondary {
+    color: #8ab4f8;
+  }
+
+  .recovery-box {
+    background-color: var(--hover-bg);
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <button class="menu-btn" id="open-settings-btn" aria-label="Impostazioni di Google" title="Impostazioni">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+      <nav class="tabs">
+        <button class="tab active" id="tab-all" data-mode="all">TUTTI</button>
+        <button class="tab" id="tab-images" data-mode="images">IMMAGINI</button>
+      </nav>
+    </div>
+    <div class="header-right">
+      <button class="signin-btn" id="signin-btn">Accedi</button>
+      <button class="avatar-btn" id="avatar-btn" title="Account Google">U</button>
+    </div>
+  </header>
+
+  <!-- Center Logo & Search -->
+  <main>
+    <div class="logo-wrapper">
+      <!-- Product Sans Google Vector SVG -->
+      <svg class="google-svg" viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg" aria-label="Google">
+        <path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+        <path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+        <path fill="#4285F4" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z"/>
+        <path fill="#34A853" d="M225 3v65h-9.5V3h9.5z"/>
+        <path fill="#EA4335" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z"/>
+        <path fill="#4285F4" d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z"/>
+      </svg>
+      <span class="logo-sublabel" id="logo-sublabel">Italia</span>
+    </div>
+
+    <form class="search-form" id="search-form">
+      <div class="search-input-wrap">
+        <input type="text" class="search-input" id="search-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cerca">
+        <button type="button" class="clear-btn" id="clear-btn" aria-label="Cancella">&times;</button>
+      </div>
+      <button type="submit" class="search-submit" aria-label="Cerca con Google">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+      </button>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-country">Italia</div>
+    <div class="footer-links">
+      <a href="https://about.google/?hl=it">Chi siamo</a>
+      <a href="https://ads.google.com/intl/it_it/home/">Pubblicità</a>
+      <a href="https://smallbusiness.withgoogle.com/intl/it_it/">Soluzioni aziendali</a>
+      <a href="https://policies.google.com/privacy?hl=it">Privacy</a>
+      <a href="https://policies.google.com/terms?hl=it">Termini</a>
+      <button type="button" id="footer-settings-btn">Impostazioni</button>
+    </div>
+  </footer>
+
+  <!-- Side Settings Drawer -->
+  <div class="overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="settings-drawer" aria-label="Impostazioni di Google">
+    <div class="drawer-header">
+      <span class="drawer-title">Impostazioni di Google</span>
+      <button class="drawer-close" id="close-drawer-btn" aria-label="Chiudi">&times;</button>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-label">Aspetto e Ricerca</div>
+      <div class="drawer-item">
+        <span>Tema scuro</span>
+        <label class="switch">
+          <input type="checkbox" id="dark-mode-toggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="drawer-item">
+        <span>SafeSearch</span>
+        <select class="drawer-select" id="safesearch-select">
+          <option value="active">Sfoca</option>
+          <option value="strict">Filtra</option>
+          <option value="off">Disattivato</option>
+        </select>
+      </div>
+      <div class="drawer-item">
+        <span>Lingua</span>
+        <select class="drawer-select" id="lang-select">
+          <option value="it">Italiano</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-label">Strumenti Google</div>
+      <a class="drawer-item" href="https://www.google.it/preferences?hl=it">Impostazioni di ricerca complete</a>
+      <a class="drawer-item" href="https://www.google.it/advanced_search?hl=it">Ricerca avanzata</a>
+      <a class="drawer-item" href="https://myactivity.google.com/product/search?hl=it">Cronologia delle ricerche</a>
+      <a class="drawer-item" href="https://accounts.google.com/signin/recovery?hl=it">Recupero Account Google</a>
+    </div>
+  </aside>
+
+  <!-- Auth & Account Recovery Modal -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-card">
+      <svg class="modal-logo" viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+        <path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+        <path fill="#4285F4" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z"/>
+        <path fill="#34A853" d="M225 3v65h-9.5V3h9.5z"/>
+        <path fill="#EA4335" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z"/>
+        <path fill="#4285F4" d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z"/>
+      </svg>
+
+      <!-- Login View -->
+      <div id="view-login">
+        <h2 class="modal-title">Accedi</h2>
+        <p class="modal-subtitle">Utilizza il tuo Account Google</p>
+        <input type="text" class="modal-input" id="login-name" placeholder="Il tuo nome">
+        <input type="email" class="modal-input" id="login-email" placeholder="Indirizzo email o numero di telefono">
+        <button type="button" class="link-btn" id="goto-recovery-btn">Non ricordi l'indirizzo email o devi recuperare l'account?</button>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="close-modal-btn">Annulla</button>
+          <button type="button" class="btn-primary" id="confirm-login-btn">Avanti</button>
+        </div>
+      </div>
+
+      <!-- Recovery View -->
+      <div id="view-recovery" style="display:none;">
+        <h2 class="modal-title">Recupero account</h2>
+        <p class="modal-subtitle">Trova il tuo indirizzo email o reimposta la password</p>
+        <div class="recovery-box">
+          Inserisci l'email di recupero o il numero di telefono collegato al tuo Account Google per aprire la procedura ufficiale di ripristino su <strong>accounts.google.com</strong>.
+        </div>
+        <input type="text" class="modal-input" id="recovery-input" placeholder="Email di recupero o numero di telefono">
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="back-to-login-btn">Indietro</button>
+          <button type="button" class="btn-primary" id="start-recovery-btn">Recupera account</button>
+        </div>
+      </div>
+
+      <!-- Logged-in Account View -->
+      <div id="view-profile" style="display:none;">
+        <h2 class="modal-title" id="profile-name">Utente Google</h2>
+        <p class="modal-subtitle" id="profile-email">utente@gmail.com</p>
+        <div class="recovery-box">
+          Accesso effettuato su Google Italia. Puoi gestire il tuo account o avviare il recupero credenziali in qualsiasi momento.
+        </div>
+        <button type="button" class="link-btn" id="profile-recovery-btn">Vai al sito di recupero Account Google &rarr;</button>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="close-profile-btn">Chiudi</button>
+          <button type="button" class="btn-primary" id="logout-btn">Esci</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // 1. Generate High-Res Google "G" App Icons & Dynamic PWA Manifest
+  (function initPWA() {
+    function createGIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // White rounded background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerR = size * 0.36;
+      const innerR = size * 0.22;
+      const strokeW = outerR - innerR;
+      const midR = (outerR + innerR) / 2;
+
+      ctx.lineWidth = strokeW;
+      ctx.lineCap = 'butt';
+
+      // Red (top)
+      ctx.beginPath();
+      ctx.strokeStyle = '#EA4335';
+      ctx.arc(cx, cy, midR, -Math.PI * 0.80, -Math.PI * 0.18);
+      ctx.stroke();
+
+      // Yellow (left)
+      ctx.beginPath();
+      ctx.strokeStyle = '#FBBC05';
+      ctx.arc(cx, cy, midR, Math.PI * 0.78, -Math.PI * 0.78);
+      ctx.stroke();
+
+      // Green (bottom)
+      ctx.beginPath();
+      ctx.strokeStyle = '#34A853';
+      ctx.arc(cx, cy, midR, Math.PI * 0.18, Math.PI * 0.80);
+      ctx.stroke();
+
+      // Blue (right arc)
+      ctx.beginPath();
+      ctx.strokeStyle = '#4285F4';
+      ctx.arc(cx, cy, midR, -Math.PI * 0.03, Math.PI * 0.20);
+      ctx.stroke();
+
+      // Blue horizontal bar
+      ctx.fillStyle = '#4285F4';
+      ctx.fillRect(cx, cy - strokeW * 0.48, outerR * 0.96, strokeW * 0.96);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    const icon192 = createGIcon(192);
+    const icon512 = createGIcon(512);
+
+    document.getElementById('dynamic-favicon').href = icon192;
+    document.getElementById('dynamic-apple-icon').href = icon512;
+
+    const manifestObj = {
+      name: "Google",
+      short_name: "Google",
+      description: "Google Italia",
+      start_url: window.location.href,
+      scope: "./",
+      display: "standalone",
+      orientation: "portrait",
+      background_color: "#ffffff",
+      theme_color: "#ffffff",
+      icons: [
+        { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+        { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+      ]
+    };
+
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+    document.getElementById('dynamic-manifest').href = URL.createObjectURL(manifestBlob);
+
+    // Inline Service Worker for Chrome PWA installability
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+      const swCode = `
+        self.addEventListener('install', e => self.skipWaiting());
+        self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+        self.addEventListener('fetch', e => {});
+      `;
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    }
+  })();
+
+  // 2. Tabs: Tutti vs Immagini
+  let searchMode = 'all';
+  const tabAll = document.getElementById('tab-all');
+  const tabImages = document.getElementById('tab-images');
+  const logoSublabel = document.getElementById('logo-sublabel');
+  const pageTitle = document.getElementById('page-title');
+
+  function setSearchMode(mode) {
+    searchMode = mode;
+    if (mode === 'images') {
+      tabImages.classList.add('active');
+      tabAll.classList.remove('active');
+      logoSublabel.textContent = 'Immagini';
+      pageTitle.textContent = 'Google Immagini';
+    } else {
+      tabAll.classList.add('active');
+      tabImages.classList.remove('active');
+      logoSublabel.textContent = 'Italia';
+      pageTitle.textContent = 'Google';
+    }
+  }
+
+  tabAll.addEventListener('click', () => setSearchMode('all'));
+  tabImages.addEventListener('click', () => setSearchMode('images'));
+
+  // 3. Search Bar Logic
+  const searchForm = document.getElementById('search-form');
+  const searchInput = document.getElementById('search-input');
+  const clearBtn = document.getElementById('clear-btn');
+
+  searchInput.addEventListener('input', () => {
+    clearBtn.style.display = searchInput.value.length > 0 ? 'block' : 'none';
+  });
+
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    clearBtn.style.display = 'none';
+    searchInput.focus();
+  });
+
+  searchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = searchInput.value.trim();
+    if (!q) return;
+    const safe = localStorage.getItem('g_safesearch') || 'active';
+    const lang = localStorage.getItem('g_lang') || 'it';
+    let url = `https://www.google.it/search?q=${encodeURIComponent(q)}&hl=${lang}&safe=${safe}`;
+    if (searchMode === 'images') {
+      url += '&tbm=isch';
+    }
+    window.location.href = url;
+  });
+
+  // 4. Settings Side Drawer
+  const drawer = document.getElementById('settings-drawer');
+  const overlay = document.getElementById('drawer-overlay');
+  const openSettingsBtn = document.getElementById('open-settings-btn');
+  const footerSettingsBtn = document.getElementById('footer-settings-btn');
+  const closeDrawerBtn = document.getElementById('close-drawer-btn');
+  const darkModeToggle = document.getElementById('dark-mode-toggle');
+  const safeSearchSelect = document.getElementById('safesearch-select');
+  const langSelect = document.getElementById('lang-select');
+  const metaTheme = document.getElementById('meta-theme-color');
+
+  function openDrawer() {
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+  }
+
+  openSettingsBtn.addEventListener('click', openDrawer);
+  footerSettingsBtn.addEventListener('click', openDrawer);
+  closeDrawerBtn.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  function applyDarkTheme(isDark) {
+    document.body.classList.toggle('dark-theme', isDark);
+    darkModeToggle.checked = isDark;
+    metaTheme.setAttribute('content', isDark ? '#202124' : '#ffffff');
+    localStorage.setItem('g_dark', isDark ? '1' : '0');
+  }
+
+  darkModeToggle.addEventListener('change', (e) => applyDarkTheme(e.target.checked));
+  safeSearchSelect.addEventListener('change', (e) => localStorage.setItem('g_safesearch', e.target.value));
+  langSelect.addEventListener('change', (e) => localStorage.setItem('g_lang', e.target.value));
+
+  // Restore saved settings
+  if (localStorage.getItem('g_dark') === '1') applyDarkTheme(true);
+  if (localStorage.getItem('g_safesearch')) safeSearchSelect.value = localStorage.getItem('g_safesearch');
+  if (localStorage.getItem('g_lang')) langSelect.value = localStorage.getItem('g_lang');
+
+  // 5. Sign In & Account Recovery Modal
+  const authModal = document.getElementById('auth-modal');
+  const signinBtn = document.getElementById('signin-btn');
+  const avatarBtn = document.getElementById('avatar-btn');
+  const viewLogin = document.getElementById('view-login');
+  const viewRecovery = document.getElementById('view-recovery');
+  const viewProfile = document.getElementById('view-profile');
+
+  function showModalView(viewName) {
+    viewLogin.style.display = viewName === 'login' ? 'block' : 'none';
+    viewRecovery.style.display = viewName === 'recovery' ? 'block' : 'none';
+    viewProfile.style.display = viewName === 'profile' ? 'block' : 'none';
+    authModal.classList.add('open');
+  }
+
+  function closeModal() {
+    authModal.classList.remove('open');
+  }
+
+  function updateAuthUI() {
+    const savedUser = JSON.parse(localStorage.getItem('g_user') || 'null');
+    if (savedUser && savedUser.email) {
+      signinBtn.style.display = 'none';
+      avatarBtn.style.display = 'flex';
+      const initial = (savedUser.name || savedUser.email).trim().charAt(0).toUpperCase();
+      avatarBtn.textContent = initial;
+      document.getElementById('profile-name').textContent = savedUser.name || 'Utente Google';
+      document.getElementById('profile-email').textContent = savedUser.email;
+    } else {
+      signinBtn.style.display = 'inline-block';
+      avatarBtn.style.display = 'none';
+    }
+  }
+
+  signinBtn.addEventListener('click', () => showModalView('login'));
+  avatarBtn.addEventListener('click', () => showModalView('profile'));
+  document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+  document.getElementById('close-profile-btn').addEventListener('click', closeModal);
+
+  document.getElementById('goto-recovery-btn').addEventListener('click', () => showModalView('recovery'));
+  document.getElementById('back-to-login-btn').addEventListener('click', () => showModalView('login'));
+
+  document.getElementById('confirm-login-btn').addEventListener('click', () => {
+    const name = document.getElementById('login-name').value.trim() || 'Utente Google';
+    const email = document.getElementById('login-email').value.trim();
+    if (!email) {
+      document.getElementById('login-email').focus();
+      return;
+    }
+    localStorage.setItem('g_user', JSON.stringify({ name, email }));
+    updateAuthUI();
+    closeModal();
+  });
+
+  document.getElementById('start-recovery-btn').addEventListener('click', () => {
+    const rec = document.getElementById('recovery-input').value.trim();
+    let recoveryUrl = 'https://accounts.google.com/signin/recovery?hl=it';
+    if (rec) {
+      recoveryUrl += '&Email=' + encodeURIComponent(rec);
+    }
+    window.location.href = recoveryUrl;
+  });
+
+  document.getElementById('profile-recovery-btn').addEventListener('click', () => {
+    const savedUser = JSON.parse(localStorage.getItem('g_user') || 'null');
+    let recoveryUrl = 'https://accounts.google.com/signin/recovery?hl=it';
+    if (savedUser && savedUser.email) {
+      recoveryUrl += '&Email=' + encodeURIComponent(savedUser.email);
+    }
+    window.location.href = recoveryUrl;
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    localStorage.removeItem('g_user');
+    updateAuthUI();
+    closeModal();
+  });
+
+  authModal.addEventListener('click', (e) => {
+    if (e.target === authModal) closeModal();
+  });
+
+  updateAuthUI();
+</script>
+</body>
+</html>
